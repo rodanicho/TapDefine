@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TapDefine</string>
+    <string name="service_description">Shows a Define button when you highlight text in any app. Tap it to see the definition.</string>
+</resources>

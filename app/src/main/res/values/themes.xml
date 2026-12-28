@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Our app theme inherits from the AppCompat DayNight theme. -->
+    <style name="Theme.TapDefine" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/chip_bg</item>
+        <item name="colorAccent">@color/accent</item>
+    </style>
+
+    <!--
+      Popup theme for the Define result screen. Renders as a small floating
+      dialog window instead of a full-page activity, so it feels like part of
+      the selection flow.
+    -->
+    <style name="Theme.TapDefine.Popup" parent="Theme.TapDefine">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowCloseOnTouchOutside">true</item>
+    </style>
+</resources>

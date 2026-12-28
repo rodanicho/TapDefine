@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  This config is what tells Android the service wants to be notified
+  about text selection changes. It is parsed by the OS, not by us.
+  - typeViewTextSelectionChanged: fires when the user highlights text.
+  - canRetrieveWindowContent: lets us read the selected substring.
+  - flagReportViewIds / flagIncludeNotImportantViews: needed so we can
+    read text from inside apps that wrap their UI in extra containers.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeViewTextSelectionChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds|flagIncludeNotImportantViews|flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:notificationTimeout="100"
+    android:description="@string/service_description" />
