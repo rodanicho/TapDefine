@@ -10,7 +10,8 @@
     <application
         android:allowBackup="true"
         android:label="TapDefine"
-        android:icon="@drawable/ic_launcher_fallback"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
         android:theme="@style/Theme.TapDefine"
         android:largeHeap="true"
         android:supportsRtl="true">
