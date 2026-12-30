@@ -197,7 +197,7 @@ public class DefineAccessibilityService extends AccessibilityService {
         dict.define(word, (result, error) -> {
             if (result != null) {
                 wordTv.setText(result.word);
-                posTv.setText(result.offline ? "offline dictionary" : "online");
+                posTv.setText(result.source);
                 defTv.setText(result.body);
             } else {
                 posTv.setText("");

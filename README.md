@@ -22,12 +22,19 @@ TapDefine gives you definitions two ways, so it works almost everywhere:
 
 ### Dictionary lookup
 
-- **Offline:** the app bundles the open-source
-  [wordset-dictionary](https://github.com/wordset/wordset-dictionary) (~45,000
-  words, MIT) as `assets/dictionary.json`. It is parsed into memory on first
-  launch, after which lookups are instant and need no network.
-- **Online fallback:** if a word isn't in the offline set (rare — proper nouns,
-  new slang), it falls back to `dictionaryapi.dev` over the internet.
+Lookup is layered so the simplest explanation wins, aimed at English learners:
+
+1. **Learner layer (ESL-friendly):** the 5,000 most common English words, each
+   with a short plain-English definition and example sentence, written for
+   learners. Bundled from Nonkid's *"5,000 common English words, simply
+   defined"* (CC BY 4.0) as `assets/learner_dictionary.json`.
+2. **Offline dictionary:** the open-source
+   [wordset-dictionary](https://github.com/wordset/wordset-dictionary) (~45,000
+   words, MIT) as `assets/dictionary.json`, parsed into memory on first launch.
+3. **Online fallback:** `dictionaryapi.dev` for words in neither bundle.
+
+Both offline layers load into memory on first launch, after which lookups are
+instant and need no network.
 
 ## Project layout
 
@@ -36,6 +43,8 @@ tapdefine/
   app/src/main/
     AndroidManifest.xml                      permissions, service, PROCESS_TEXT activity
     assets/dictionary.json                   bundled offline dictionary (wordset, MIT)
+    assets/learner_dictionary.json           ESL learner layer (Nonkid, CC BY 4.0)
+    assets/LEARNER_DICT_LICENSE.txt          learner data license + attribution
     assets/WORDLIST_LICENSE.txt              dictionary license
     res/xml/accessibility_service_config.xml what selection events we subscribe to
     res/layout/activity_main.xml             setup screen
@@ -46,8 +55,9 @@ tapdefine/
       MainActivity.java                      setup screen + permission status
       DefineTextActivity.java                ACTION_PROCESS_TEXT handler (native menu)
       DefineAccessibilityService.java        system-wide selection watcher (floating pill)
-      DictionaryClient.java                  offline-first lookup + online fallback
+      DictionaryClient.java                  layered lookup: learner → offline → online
       OfflineDictionary.java                 loads/parses assets/dictionary.json
+      LearnerDictionary.java                 loads/parses assets/learner_dictionary.json
 ```
 
 ## Build
@@ -85,5 +95,8 @@ cd tapdefine
 
 ## License
 
-App code: see repository. Bundled dictionary: wordset-dictionary, MIT — see
-`assets/WORDLIST_LICENSE.txt`.
+App code: see repository. Bundled data:
+- Wordset dictionary — MIT, see `assets/WORDLIST_LICENSE.txt`.
+- Learner dictionary — Nonkid *"5,000 common English words, simply defined"*,
+  CC BY 4.0, see `assets/LEARNER_DICT_LICENSE.txt`. Data: Nonkid
+  (https://nonkid.com), CC BY 4.0.

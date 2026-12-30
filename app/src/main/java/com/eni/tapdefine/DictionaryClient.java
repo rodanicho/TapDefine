@@ -15,10 +15,10 @@ import java.net.URLEncoder;
 import java.util.List;
 
 /**
- * Offline-first dictionary lookup.
- *  1. Load the bundled offline dictionary (once, background thread).
- *  2. If the word is present, return it immediately — no network.
- *  3. Otherwise fall back to dictionaryapi.dev over the internet.
+ * Dictionary lookup, tuned for English learners.
+ *   1. Learner layer (5,000 most common words, plain-English definitions).
+ *   2. Bundled offline dictionary (wordset, ~45k words).
+ *   3. Online fallback (dictionaryapi.dev).
  * Callback fires on the main thread.
  */
 public class DictionaryClient {
@@ -30,15 +30,19 @@ public class DictionaryClient {
     public static class Definition {
         public String word;
         public boolean offline;
-        /** Each entry is "partOfSpeech|meaning|example" already joined for display. */
+        /** Human-readable source label shown on the card. */
+        public String source;
+        /** Each entry is already joined for display. */
         public String body;
     }
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final OfflineDictionary offline;
+    private final LearnerDictionary learner;
 
     public DictionaryClient(Context ctx) {
         this.offline = OfflineDictionary.get(ctx);
+        this.learner = LearnerDictionary.get(ctx);
     }
 
     public void define(final String rawWord, final Callback cb) {
@@ -49,13 +53,27 @@ public class DictionaryClient {
         }
 
         new Thread(() -> {
-            // --- 1. Offline ---
+            // --- 1. Learner layer (simplest definitions first) ---
+            if (!learner.isLoaded()) learner.ensureLoaded();
+            LearnerDictionary.Entry le = learner.lookup(word);
+            if (le != null) {
+                Definition def = new Definition();
+                def.word = le.word;
+                def.offline = true;
+                def.source = "learner dictionary";
+                def.body = formatLearner(le);
+                main.post(() -> cb.onResult(def, null));
+                return;
+            }
+
+            // --- 2. Offline wordset ---
             if (!offline.isLoaded()) offline.ensureLoaded();
             List<OfflineDictionary.Entry> hits = offline.lookup(word);
             if (hits != null && !hits.isEmpty()) {
                 Definition def = new Definition();
                 def.word = word;
                 def.offline = true;
+                def.source = "offline dictionary";
                 def.body = formatOffline(hits);
                 main.post(() -> cb.onResult(def, null));
                 return;
@@ -97,6 +115,19 @@ public class DictionaryClient {
         }).start();
     }
 
+    private String formatLearner(LearnerDictionary.Entry e) {
+        StringBuilder sb = new StringBuilder();
+        if (e.definition != null && !e.definition.isEmpty()) {
+            sb.append(e.definition);
+        } else if (e.mainMeaning != null && !e.mainMeaning.isEmpty()) {
+            sb.append(e.mainMeaning);
+        }
+        if (e.example != null && !e.example.isEmpty()) {
+            sb.append("\n\u201c").append(e.example).append("\u201d");
+        }
+        return sb.toString();
+    }
+
     private String formatOffline(List<OfflineDictionary.Entry> hits) {
         StringBuilder sb = new StringBuilder();
         int shown = 0;
@@ -126,6 +157,7 @@ public class DictionaryClient {
         Definition def = new Definition();
         def.word = entry.optString("word", fallbackWord);
         def.offline = false;
+        def.source = "online";
 
         JSONArray meanings = entry.optJSONArray("meanings");
         if (meanings == null || meanings.length() == 0) return null;

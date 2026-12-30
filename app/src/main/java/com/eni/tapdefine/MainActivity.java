@@ -42,9 +42,12 @@ public class MainActivity extends AppCompatActivity {
             startActivity(i);
         });
 
-        // Warm up the offline dictionary in the background on first launch so the
+        // Warm up the dictionaries in the background on first launch so the
         // first lookup is instant.
-        new Thread(() -> OfflineDictionary.get(this).ensureLoaded()).start();
+        new Thread(() -> {
+            LearnerDictionary.get(this).ensureLoaded();
+            OfflineDictionary.get(this).ensureLoaded();
+        }).start();
     }
 
     @Override
@@ -57,9 +60,12 @@ public class MainActivity extends AppCompatActivity {
         boolean overlay = canDrawOverlays();
         boolean access = isAccessibilityEnabled();
         boolean dict = OfflineDictionary.get(this).isLoaded();
+        boolean learner = LearnerDictionary.get(this).isLoaded();
         status.setText(
                 (overlay ? "\u2705" : "\u2b55") + "  Overlay permission\n\n" +
                 (access ? "\u2705" : "\u2b55") + "  Accessibility service\n\n" +
+                (learner ? "\u2705" : "\u23f3") + "  Learner dictionary" +
+                (learner ? "" : " (loading\u2026)") + "\n\n" +
                 (dict ? "\u2705" : "\u23f3") + "  Offline dictionary" +
                 (dict ? "" : " (loading\u2026)"));
     }

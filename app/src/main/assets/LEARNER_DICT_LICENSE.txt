@@ -1,0 +1,16 @@
+Learner dictionary data
+=======================
+
+The bundled "learner dictionary" (assets/learner_dictionary.json) is derived
+from:
+
+  Nonkid — "5,000 common English words, simply defined"
+  https://nonkid.com/open-data
+  License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+  https://creativecommons.org/licenses/by/4.0/
+
+Changes made: converted the CSV to a compact JSON map keyed by lowercase word,
+kept the headword, part of speech, short definition, main meaning, and example,
+and normalized curly quotes/dashes to ASCII.
+
+Data: Nonkid (https://nonkid.com), CC BY 4.0.

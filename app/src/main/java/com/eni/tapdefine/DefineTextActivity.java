@@ -47,7 +47,7 @@ public class DefineTextActivity extends Activity {
         new DictionaryClient(this).define(text, (def, error) -> {
             if (def != null) {
                 wordTv.setText(def.word);
-                sourceTv.setText(def.offline ? "offline dictionary" : "online");
+                sourceTv.setText(def.source);
                 bodyTv.setText(def.body);
             } else {
                 sourceTv.setText("");
