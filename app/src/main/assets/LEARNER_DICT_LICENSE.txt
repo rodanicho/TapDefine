@@ -4,13 +4,21 @@ Learner dictionary data
 The bundled "learner dictionary" (assets/learner_dictionary.json) is derived
 from:
 
-  Nonkid — "5,000 common English words, simply defined"
-  https://nonkid.com/open-data
-  License: Creative Commons Attribution 4.0 International (CC BY 4.0)
-  https://creativecommons.org/licenses/by/4.0/
+  Simple English Wiktionary (https://simple.wikipedia.org/wiki/Wiktionary)
+  Machine-readable extraction by kaikki.org (https://kaikki.org/simplewiktionary/)
+  License: Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)
+           and GNU Free Documentation License (GFDL)
+  https://creativecommons.org/licenses/by-sa/3.0/
 
-Changes made: converted the CSV to a compact JSON map keyed by lowercase word,
-kept the headword, part of speech, short definition, main meaning, and example,
-and normalized curly quotes/dashes to ASCII.
+Simple English Wiktionary is a free, open dictionary written in simple English
+by volunteers. It aims to explain words using only common, everyday words.
 
-Data: Nonkid (https://nonkid.com), CC BY 4.0.
+Changes made: extracted the first usable definition (gloss) and example for
+each word from the JSONL dump; kept the headword, part of speech, definition,
+and example; mapped Wiktionary part-of-speech abbreviations to readable labels
+(e.g. "adj" -> "adjective"); excluded proper names and non-word entries;
+normalized curly quotes/dashes to ASCII; stored as a compact JSON map keyed by
+lowercase word.
+
+Attribution: data from Simple English Wiktionary, CC BY-SA 3.0, via the
+kaikki.org extraction.

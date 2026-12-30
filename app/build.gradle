@@ -10,8 +10,8 @@ android {
         applicationId "com.eni.tapdefine"
         minSdk 21          // Android 5.0 — covers the A02 and everything newer
         targetSdk 35
-        versionCode 3
-        versionName "1.2.0"
+        versionCode 4
+        versionName "1.3.0"
     }
 
     buildTypes {

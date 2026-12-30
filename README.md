@@ -24,10 +24,10 @@ TapDefine gives you definitions two ways, so it works almost everywhere:
 
 Lookup is layered so the simplest explanation wins, aimed at English learners:
 
-1. **Learner layer (ESL-friendly):** the 5,000 most common English words, each
-   with a short plain-English definition and example sentence, written for
-   learners. Bundled from Nonkid's *"5,000 common English words, simply
-   defined"* (CC BY 4.0) as `assets/learner_dictionary.json`.
+1. **Learner layer (ESL-friendly):** ~50,000 words defined in simple English,
+   with example sentences. Bundled from **Simple English Wiktionary**
+   (CC BY-SA 3.0) via the kaikki.org extraction as
+   `assets/learner_dictionary.json`.
 2. **Offline dictionary:** the open-source
    [wordset-dictionary](https://github.com/wordset/wordset-dictionary) (~45,000
    words, MIT) as `assets/dictionary.json`, parsed into memory on first launch.
@@ -43,7 +43,7 @@ tapdefine/
   app/src/main/
     AndroidManifest.xml                      permissions, service, PROCESS_TEXT activity
     assets/dictionary.json                   bundled offline dictionary (wordset, MIT)
-    assets/learner_dictionary.json           ESL learner layer (Nonkid, CC BY 4.0)
+    assets/learner_dictionary.json           ESL learner layer (Simple English Wiktionary, CC BY-SA 3.0)
     assets/LEARNER_DICT_LICENSE.txt          learner data license + attribution
     assets/WORDLIST_LICENSE.txt              dictionary license
     res/xml/accessibility_service_config.xml what selection events we subscribe to
@@ -97,6 +97,5 @@ cd tapdefine
 
 App code: see repository. Bundled data:
 - Wordset dictionary — MIT, see `assets/WORDLIST_LICENSE.txt`.
-- Learner dictionary — Nonkid *"5,000 common English words, simply defined"*,
-  CC BY 4.0, see `assets/LEARNER_DICT_LICENSE.txt`. Data: Nonkid
-  (https://nonkid.com), CC BY 4.0.
+- Learner dictionary — Simple English Wiktionary, CC BY-SA 3.0, via the
+  kaikki.org extraction, see `assets/LEARNER_DICT_LICENSE.txt`.

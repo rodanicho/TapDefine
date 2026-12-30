@@ -16,7 +16,7 @@ import java.util.List;
 
 /**
  * Dictionary lookup, tuned for English learners.
- *   1. Learner layer (5,000 most common words, plain-English definitions).
+ *   1. Learner layer (Simple English Wiktionary, ~50k words in simple English).
  *   2. Bundled offline dictionary (wordset, ~45k words).
  *   3. Online fallback (dictionaryapi.dev).
  * Callback fires on the main thread.

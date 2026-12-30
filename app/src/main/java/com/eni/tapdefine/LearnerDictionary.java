@@ -11,14 +11,15 @@ import java.util.HashMap;
 import java.util.Iterator;
 
 /**
- * ESL-friendly learner layer: the 5,000 most common English words with short,
- * plain-English definitions and example sentences.
+ * ESL-friendly learner layer: ~50,000 words defined in simple English, aimed
+ * at English learners.
  *
- * Data: Nonkid "5,000 common English words, simply defined" (CC BY 4.0).
- * Asset shape: { "word": { "w": headword, "p": pos, "d": short_definition,
- *                          "m": main_meaning, "e": example }, ... }
+ * Data: Simple English Wiktionary (CC BY-SA 3.0), via the kaikki.org
+ * machine-readable extraction.
+ * Asset shape: { "word": { "w": headword, "p": pos, "d": definition,
+ *                          "e": example }, ... }
  *
- * Loaded once from assets/learner_dictionary.json (small, ~1.2 MB).
+ * Loaded once from assets/learner_dictionary.json (~6 MB).
  */
 public final class LearnerDictionary {
 
